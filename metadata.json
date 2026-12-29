@@ -1,0 +1,6 @@
+{
+  "name": "Shegola Nursery",
+  "description": "Premium African Blackwood (Dalbergia melanoxylon) saplings and imported seeds from Shegola Nursery in Telangana, with growing guides and direct WhatsApp enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
