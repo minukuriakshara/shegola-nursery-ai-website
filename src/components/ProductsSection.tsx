@@ -1,25 +1,24 @@
 import { MessageCircle } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { createWhatsAppUrl, IMAGES } from '../data/nurseryData';
 import { ImageWithFallback } from './ImageWithFallback';
+import { SpeakButton } from './SpeakButton';
 
 export function ProductsSection() {
-  const saplingWhatsApp = createWhatsAppUrl(
-    'Hello Shegola Nursery, I would like to enquire about African Blackwood saplings. Please share available heights, pricing, and delivery details.'
-  );
+  const { t } = useLanguage();
 
-  const seedWhatsApp = createWhatsAppUrl(
-    'Hello Shegola Nursery, I would like to enquire about imported African Blackwood seeds (₹50 per gram). Please share availability and delivery details.'
-  );
+  const saplingWhatsApp = createWhatsAppUrl(t.products.saplings.whatsappMessage);
+  const seedWhatsApp = createWhatsAppUrl(t.products.seeds.whatsappMessage);
 
   return (
     <section id="products" className="py-16 md:py-24 bg-white">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="max-w-xl mb-10 md:mb-12">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#14532D]">
-            Our Products
+            {t.products.heading}
           </h2>
           <p className="mt-2.5 text-base text-[#4D6655]">
-            Message us on WhatsApp with the quantity you need and your city to confirm stock and delivery.
+            {t.products.subtitle}
           </p>
         </div>
 
@@ -29,28 +28,35 @@ export function ProductsSection() {
             <div className="aspect-[4/3] bg-[#EEF2F4]">
               <ImageWithFallback
                 src={IMAGES.saplingSpecimen}
-                alt="African Blackwood sapling in a black nursery polybag"
+                alt={t.products.saplings.imageAlt}
                 className="w-full h-full"
                 imgClassName="w-full h-full object-contain p-2"
-                fallbackTitle="African Blackwood Saplings"
+                fallbackTitle={t.products.saplings.title}
               />
             </div>
 
             <div className="flex-1 flex flex-col p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E8EFE9]">
                 <h3 className="font-serif text-2xl font-bold text-[#14532D]">
-                  African Blackwood Saplings
+                  {t.products.saplings.title}
                 </h3>
                 <p className="text-xl font-bold text-[#166534] tabular-nums">
-                  From ₹300 <span className="text-sm font-normal text-[#4D6655]">/ plant</span>
+                  {t.products.saplings.price}{' '}
+                  <span className="text-sm font-normal text-[#4D6655]">
+                    {t.products.saplings.unit}
+                  </span>
                 </p>
               </div>
 
               <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-[#2F4736]">
-                <li>• Standard height is approximately 1.5 feet.</li>
-                <li>• Taller plants are available. Prices vary for taller plants.</li>
-                <li>• Grown in sturdy polybags, ready for planting.</li>
+                {t.products.saplings.points.map((point) => (
+                  <li key={point}>• {point}</li>
+                ))}
               </ul>
+
+              <div className="mt-4">
+                <SpeakButton id="product-saplings" text={t.products.saplings.speakText} />
+              </div>
 
               <div className="mt-auto pt-6">
                 <a
@@ -60,10 +66,10 @@ export function ProductsSection() {
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#166534] text-white text-sm font-semibold hover:bg-[#14532D] transition-colors min-h-[46px]"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.8} />
-                  <span>Enquire for Saplings</span>
+                  <span>{t.products.saplings.button}</span>
                 </a>
                 <p className="mt-2.5 text-xs text-[#5E7465] text-center">
-                  Transportation charges are extra and depend on location.
+                  {t.products.transportNote}
                 </p>
               </div>
             </div>
@@ -74,28 +80,35 @@ export function ProductsSection() {
             <div className="aspect-[4/3] bg-[#F2F7F3]">
               <ImageWithFallback
                 src={IMAGES.importedSeeds}
-                alt="Imported dried African Blackwood seeds"
+                alt={t.products.seeds.imageAlt}
                 className="w-full h-full"
                 imgClassName="w-full h-full object-cover"
-                fallbackTitle="African Blackwood Seeds"
+                fallbackTitle={t.products.seeds.title}
               />
             </div>
 
             <div className="flex-1 flex flex-col p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E8EFE9]">
                 <h3 className="font-serif text-2xl font-bold text-[#14532D]">
-                  African Blackwood Seeds
+                  {t.products.seeds.title}
                 </h3>
                 <p className="text-xl font-bold text-[#166534] tabular-nums">
-                  ₹50 <span className="text-sm font-normal text-[#4D6655]">/ gram</span>
+                  {t.products.seeds.price}{' '}
+                  <span className="text-sm font-normal text-[#4D6655]">
+                    {t.products.seeds.unit}
+                  </span>
                 </p>
               </div>
 
               <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-[#2F4736]">
-                <li>• Imported seed quality.</li>
-                <li>• Minimum order quantity: 500 grams.</li>
-                <li>• Good for nurseries and farms growing seedlings.</li>
+                {t.products.seeds.points.map((point) => (
+                  <li key={point}>• {point}</li>
+                ))}
               </ul>
+
+              <div className="mt-4">
+                <SpeakButton id="product-seeds" text={t.products.seeds.speakText} />
+              </div>
 
               <div className="mt-auto pt-6">
                 <a
@@ -105,10 +118,10 @@ export function ProductsSection() {
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#166534] text-white text-sm font-semibold hover:bg-[#14532D] transition-colors min-h-[46px]"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.8} />
-                  <span>Enquire for Seeds</span>
+                  <span>{t.products.seeds.button}</span>
                 </a>
                 <p className="mt-2.5 text-xs text-[#5E7465] text-center">
-                  Transportation charges are extra and depend on location.
+                  {t.products.transportNote}
                 </p>
               </div>
             </div>

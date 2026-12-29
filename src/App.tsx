@@ -7,21 +7,24 @@ import { GrowingGuide } from './components/GrowingGuide';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProductsSection } from './components/ProductsSection';
+import { LanguageProvider } from './context/LanguageContext';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-[#1A2E20] flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <ProductsSection />
-        <AboutAndTrust />
-        <GrowingGuide />
-        <DeliveryAndFaq />
-        <ContactSection />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen bg-white text-[#1A2E20] flex flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <Hero />
+          <ProductsSection />
+          <AboutAndTrust />
+          <GrowingGuide />
+          <DeliveryAndFaq />
+          <ContactSection />
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
+    </LanguageProvider>
   );
 }
